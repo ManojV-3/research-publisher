@@ -1,0 +1,89 @@
+type UpdatePublicationRequest = 
+ record {
+   issnIsbn: text;
+   month: nat;
+   publicationId: nat;
+   publicationName: text;
+   publicationType: PublicationType;
+   publisherDoi: opt text;
+   title: text;
+   year: int;
+ };
+type SortOrder = 
+ variant {
+   FacultyNameAZ;
+   YearAsc;
+   YearDesc;
+ };
+type PublicationWithFaculty = 
+ record {
+   faculty: Faculty;
+   publication: Publication;
+ };
+type PublicationType = 
+ variant {
+   Book;
+   BookChapter;
+   Conference;
+   Journal;
+ };
+type PublicationFilters = 
+ record {
+   designation: opt Designation;
+   facultyName: opt text;
+   joiningYear: opt text;
+   month: opt nat;
+   publicationType: opt PublicationType;
+   year: opt int;
+ };
+type Publication = 
+ record {
+   facultyId: nat;
+   id: nat;
+   issnIsbn: text;
+   month: nat;
+   publicationName: text;
+   publicationType: PublicationType;
+   publisherDoi: opt text;
+   title: text;
+   year: int;
+ };
+type Faculty = 
+ record {
+   designation: Designation;
+   id: nat;
+   joiningDate: text;
+   name: text;
+ };
+type Designation = 
+ variant {
+   AssistantProfessor;
+   AssociateProfessor;
+   Lecturer;
+   Other;
+   Professor;
+ };
+type AddPublicationRequest = 
+ record {
+   designation: Designation;
+   facultyName: text;
+   issnIsbn: text;
+   joiningDate: text;
+   month: nat;
+   publicationName: text;
+   publicationType: PublicationType;
+   publisherDoi: opt text;
+   title: text;
+   year: int;
+ };
+service : {
+  addFacultyAndPublication: (req: AddPublicationRequest) -> (nat);
+  deletePublication: (publicationId: nat) -> ();
+  getAdmin: () -> (opt principal) query;
+  getPublication: (publicationId: nat) -> (opt PublicationWithFaculty) query;
+  listFaculty: () -> (vec Faculty) query;
+  listPublications: (filters: PublicationFilters, sortOrder:
+   opt SortOrder) -> (vec PublicationWithFaculty) query;
+  setAdmin: () -> ();
+  updatePublication: (req: UpdatePublicationRequest) -> ();
+}

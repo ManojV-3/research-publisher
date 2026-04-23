@@ -1,0 +1,23 @@
+{
+  "overview": "A professional research publication management system for academic institutions. Manage faculty records, track publications (journals, conferences, books), and search/filter the full catalog with admin controls and responsive design.",
+  "features": [
+    "Admin login with role-based access control",
+    "Dashboard with navigation and quick action cards",
+    "Add faculty and publication records with full form validation",
+    "Browse and filter publications by name, designation, type, year, and month",
+    "Table view on desktop, card view on mobile",
+    "Edit and delete records with confirmation dialogs",
+    "Success toasts and loading states throughout",
+    "Professional blue/purple theme with animations and icons"
+  ],
+  "category": "productivity",
+  "tags": [
+    "research",
+    "publications",
+    "faculty",
+    "academic",
+    "crud",
+    "management"
+  ],
+  "last_updated": "2026-04-23T05:40:10.607Z"
+}

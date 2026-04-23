@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Figtree", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.5rem;
+
+    --background: 0.98 0 0;
+    --foreground: 0.2 0 0;
+    --card: 1.0 0 0;
+    --card-foreground: 0.2 0 0;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.2 0 0;
+
+    --primary: 0.54 0.12 250;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.72 0.09 200;
+    --secondary-foreground: 1.0 0 0;
+    --muted: 0.92 0 0;
+    --muted-foreground: 0.48 0 0;
+
+    --accent: 0.6 0.16 180;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.58 0.18 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.94 0 0;
+    --input: 0.96 0 0;
+    --ring: 0.54 0.12 250;
+
+    --chart-1: 0.54 0.12 250;
+    --chart-2: 0.6 0.16 180;
+    --chart-3: 0.64 0.15 120;
+    --chart-4: 0.58 0.18 25;
+    --chart-5: 0.65 0.16 75;
+
+    --sidebar: 0.97 0.01 250;
+    --sidebar-foreground: 0.2 0 0;
+    --sidebar-primary: 0.54 0.12 250;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.92 0 0;
+    --sidebar-accent-foreground: 0.2 0 0;
+    --sidebar-border: 0.94 0 0;
+    --sidebar-ring: 0.54 0.12 250;
+  }
+
+  .dark {
+    --background: 0.12 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.16 0.01 250;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.2 0.01 250;
+    --popover-foreground: 0.95 0 0;
+
+    --primary: 0.72 0.1 250;
+    --primary-foreground: 0.12 0 0;
+
+    --secondary: 0.68 0.12 180;
+    --secondary-foreground: 0.95 0 0;
+    --muted: 0.25 0 0;
+    --muted-foreground: 0.6 0 0;
+
+    --accent: 0.68 0.14 180;
+    --accent-foreground: 0.12 0 0;
+
+    --destructive: 0.68 0.16 25;
+    --destructive-foreground: 0.12 0 0;
+
+    --border: 0.25 0.01 250;
+    --input: 0.22 0.01 250;
+    --ring: 0.72 0.1 250;
+
+    --chart-1: 0.72 0.1 250;
+    --chart-2: 0.68 0.12 180;
+    --chart-3: 0.65 0.14 120;
+    --chart-4: 0.68 0.16 25;
+    --chart-5: 0.7 0.12 75;
+
+    --sidebar: 0.15 0.01 250;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.72 0.1 250;
+    --sidebar-primary-foreground: 0.12 0 0;
+    --sidebar-accent: 0.25 0 0;
+    --sidebar-accent-foreground: 0.85 0 0;
+    --sidebar-border: 0.22 0.01 250;
+    --sidebar-ring: 0.72 0.1 250;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-elevated {
+    @apply rounded-lg bg-card shadow-md transition-smooth hover:shadow-lg;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 rounded-md bg-primary text-primary-foreground font-medium transition-smooth hover:opacity-90 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 rounded-md bg-secondary text-secondary-foreground font-medium transition-smooth hover:opacity-90 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 rounded-md border border-border bg-input text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-smooth;
+  }
+
+  .badge-accent {
+    @apply inline-flex items-center rounded-full bg-accent/10 px-2.5 py-0.5 text-sm font-medium text-accent;
+  }
+
+  .publication-icon {
+    @apply h-8 w-8 transition-smooth;
+  }
+}

@@ -1,0 +1,48 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Designation__1007574773 =
+  {#AssistantProfessor; #AssociateProfessor; #Lecturer; #Other; #Professor};
+type Faculty__931484237 =
+  {
+    designation : Designation__1007574773;
+    id : Nat;
+    joiningDate : Text;
+    name : Text
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PublicationType__573168728 =
+  {#Book; #BookChapter; #Conference; #Journal};
+type Publication__567903869 =
+  {
+    facultyId : Nat;
+    id : Nat;
+    issnIsbn : Text;
+    month : Nat;
+    publicationName : Text;
+    publicationType : PublicationType__573168728;
+    publisherDoi : ?Text;
+    title : Text;
+    year : Int
+  };
+actor {
+  stable var adminPrincipal : ?Principal;
+  stable faculties :
+    {
+      var root : Node__46230540<Nat, Faculty__931484237>;
+      var size : Nat__490723111
+    };
+  stable var nextFacultyId : Nat;
+  stable var nextPublicationId : Nat;
+  stable publications :
+    {
+      var root : Node__46230540<Nat, Publication__567903869>;
+      var size : Nat__490723111
+    }
+};
